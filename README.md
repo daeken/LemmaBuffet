@@ -22,7 +22,7 @@ python3 scripts/generate_catalog.py
 python3 scripts/render_docs.py
 ```
 
-Browse the [live declaration index](https://daeken.github.io/LemmaBuffet/) or open `site/index.html` locally. If you're only browsing or running MCP, skip the Lean steps and use the committed catalog. CI checks the catalog, attaches a downloadable `lemmabuffet-docs` artifact, and publishes the site after checks pass on `main`.
+Browse and search the [live declaration index](https://lemmabuffet.com/) or open `site/index.html` locally. Search filters the catalog in your browser by name, signature, or documentation; you can also download the [machine-readable catalog](https://lemmabuffet.com/declarations.json). If you're only browsing or running MCP, skip the Lean steps and use the committed catalog. CI checks the catalog, attaches a downloadable `lemmabuffet-docs` artifact, and publishes the site after checks pass on `main`.
 
 ## Search with MCP
 
