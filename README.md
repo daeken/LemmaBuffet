@@ -22,7 +22,7 @@ python3 scripts/generate_catalog.py
 python3 scripts/render_docs.py
 ```
 
-Open `site/index.html` in a browser. If you're only browsing or running MCP, skip the Lean steps and use the committed catalog. CI checks that the committed catalog is current and builds a downloadable `lemmabuffet-docs` artifact. This does not deploy a site or configure `lemmabuffet.com`.
+Browse the [live declaration index](https://daeken.github.io/LemmaBuffet/) or open `site/index.html` locally. If you're only browsing or running MCP, skip the Lean steps and use the committed catalog. CI checks the catalog, attaches a downloadable `lemmabuffet-docs` artifact, and publishes the site after checks pass on `main`.
 
 ## Search with MCP
 
