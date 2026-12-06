@@ -18,3 +18,22 @@ example : Nat.dist (sample.filter (· ≤ 2)).card (sample.filter (· ≤ 0)).ca
         dist_card_filter_le_card_filter_disagree _ _ _
       _ = 2 := by decide
   · decide
+
+section AttainableSumExamples
+
+variable {α β M : Type*} [DecidableEq α] [AddCommMonoid M]
+variable {s t : Finset α} (h : Disjoint s t) (contribution : α → β → M)
+
+-- Decompose a target without inspecting the global choice that produced it.
+example {target : M} (htarget : AttainableSum (s ∪ t) contribution target) :
+    ∃ a b, AttainableSum s contribution a ∧ AttainableSum t contribution b ∧ a + b = target :=
+  (attainableSum_union_iff h contribution target).mp htarget
+
+-- Each part can use its own constant choice.
+example (x y : β) :
+    AttainableSum (s ∪ t) contribution
+      ((∑ i ∈ s, contribution i x) + (∑ i ∈ t, contribution i y)) :=
+  (attainableSum_union_iff h contribution _).mpr
+    ⟨_, _, ⟨fun _ => x, rfl⟩, ⟨fun _ => y, rfl⟩, rfl⟩
+
+end AttainableSumExamples
