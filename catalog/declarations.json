@@ -162,6 +162,24 @@
     "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Image.lean#L580-L583"
   },
   {
+    "name": "LemmaBuffet.Finset.AttainableSum",
+    "signature": "{α : Type u_1} →\n  {β : Type u_2} →\n    {M : Type u_3} →\n      [AddCommMonoid M] → (s : Finset α) → (contribution : α → β → M) → (target : M) → Prop",
+    "documentation": "A target sum is attainable on `s` if some global choice function realizes it.\nOnly the values of the function on `s` contribute to the sum. ",
+    "source_url": "LemmaBuffet/Finset/AttainableSum.lean#L16-L19"
+  },
+  {
+    "name": "LemmaBuffet.Finset.attainableSum_insert_fixed_iff",
+    "signature": "∀ {α : Type u_1} {β : Type u_2} {M : Type u_3} [inst : AddCommMonoid M] [inst_1 : DecidableEq α]\n  {s t : Finset α} {i : α} (h : Disjoint s t) (his : i ∉ s) (hit : i ∉ t) (contribution : α → β → M)\n  (value : β) (target : M),\n  (∃ choice, choice i = value ∧ ∑ j ∈ insert i (s ∪ t), contribution j (choice j) = target) ↔\n    ∃ a b,\n      LemmaBuffet.Finset.AttainableSum s contribution a ∧\n        LemmaBuffet.Finset.AttainableSum t contribution b ∧ a + contribution i value + b = target",
+    "documentation": "Fixing the choice at a fresh index reduces attainment to finding two compatible\nsums, one from each disjoint part. The contribution at the fixed index is added\nrather than subtracted, so the statement also applies to natural-number sums. ",
+    "source_url": "LemmaBuffet/Finset/AttainableSum.lean#L45-L71"
+  },
+  {
+    "name": "LemmaBuffet.Finset.attainableSum_union_iff",
+    "signature": "∀ {α : Type u_1} {β : Type u_2} {M : Type u_3} [inst : AddCommMonoid M] [inst_1 : DecidableEq α]\n  {s t : Finset α} (h : Disjoint s t) (contribution : α → β → M) (target : M),\n  LemmaBuffet.Finset.AttainableSum (s ∪ t) contribution target ↔\n    ∃ a b,\n      LemmaBuffet.Finset.AttainableSum s contribution a ∧\n        LemmaBuffet.Finset.AttainableSum t contribution b ∧ a + b = target",
+    "documentation": "On a disjoint union, a target is attainable exactly when it is the sum of\nattainable targets on the two parts. The two parts may use different choice functions:\ndisjointness lets their choices be combined without conflict. ",
+    "source_url": "LemmaBuffet/Finset/AttainableSum.lean#L21-L43"
+  },
+  {
     "name": "LemmaBuffet.Finset.dist_card_filter_eq_dist_card_filter_diff",
     "signature": "∀ {α : Type u_1} (s : Finset α) (p q : α → Prop) [inst : DecidablePred p]\n  [inst_1 : DecidablePred q],\n  (Finset.filter p s).card.dist (Finset.filter q s).card =\n    {x ∈ s | p x ∧ ¬q x}.card.dist {x ∈ s | q x ∧ ¬p x}.card",
     "documentation": "Elements passing both predicates cancel when comparing counts: only the two directions\nof disagreement contribute to the distance. ",

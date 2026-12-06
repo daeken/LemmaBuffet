@@ -36,4 +36,13 @@ example (x y : β) :
   (attainableSum_union_iff h contribution _).mpr
     ⟨_, _, ⟨fun _ => x, rfl⟩, ⟨fun _ => y, rfl⟩, rfl⟩
 
+-- Fix the middle choice while realizing arbitrary constant choices on each side.
+example {i : α} (his : i ∉ s) (hit : i ∉ t) (x fixed y : β) :
+    ∃ choice : α → β, choice i = fixed ∧
+      (∑ j ∈ insert i (s ∪ t), contribution j (choice j)) =
+        (∑ j ∈ s, contribution j x) + contribution i fixed +
+          (∑ j ∈ t, contribution j y) :=
+  (attainableSum_insert_fixed_iff h his hit contribution fixed _).mpr
+    ⟨_, _, ⟨fun _ => x, rfl⟩, ⟨fun _ => y, rfl⟩, rfl⟩
+
 end AttainableSumExamples
