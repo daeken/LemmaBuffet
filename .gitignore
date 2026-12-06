@@ -1,1 +1,6 @@
 /.lake/
+/.venv/
+/.pytest_cache/
+/dist/
+/site/
+__pycache__/

@@ -1,0 +1,19 @@
+Third-party material in the LemmaBuffet declaration catalog
+
+The catalog includes signatures and docstrings from the following Apache-2.0
+projects. LemmaBuffet selected and reformatted the metadata for JSON, HTML and
+MCP results; upstream proof implementations are not redistributed here. Each
+entry links to its original declaration. See LICENSES/Apache-2.0.txt for the
+license text.
+
+mathlib4 — https://github.com/leanprover-community/mathlib4
+Revision: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Source: Mathlib/Data/Finset/Filter.lean
+Copyright (c) 2015 Microsoft Corporation. All rights reserved.
+Authors: Leonardo de Moura, Jeremy Avigad, Minchao Wu, Mario Carneiro
+
+Lean 4 — https://github.com/leanprover/lean4
+Revision: 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b
+Source: src/Init/Data/List/Basic.lean
+Copyright (c) 2016 Microsoft Corporation. All rights reserved.
+Author: Leonardo de Moura
