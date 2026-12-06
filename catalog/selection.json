@@ -1,0 +1,8 @@
+[
+  "Finset.filter",
+  "Finset.filter_false_of_mem",
+  "Finset.filter_true_of_mem",
+  "LemmaBuffet.Finset.dist_card_filter_eq_dist_card_filter_diff",
+  "LemmaBuffet.Finset.dist_card_filter_le_card_filter_disagree",
+  "List.filter"
+]
