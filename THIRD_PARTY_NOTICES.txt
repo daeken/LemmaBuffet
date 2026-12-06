@@ -8,9 +8,21 @@ license text.
 
 mathlib4 — https://github.com/leanprover-community/mathlib4
 Revision: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
-Source: Mathlib/Data/Finset/Filter.lean
+Sources: Mathlib/Data/Finset/Filter.lean, Mathlib/Data/Finset/Image.lean
 Copyright (c) 2015 Microsoft Corporation. All rights reserved.
 Authors: Leonardo de Moura, Jeremy Avigad, Minchao Wu, Mario Carneiro
+Source: Mathlib/Data/Finset/Card.lean
+Copyright (c) 2015 Microsoft Corporation. All rights reserved.
+Authors: Leonardo de Moura, Jeremy Avigad
+Source: Mathlib/Data/Nat/Dist.lean
+Copyright (c) 2014 Floris van Doorn. All rights reserved.
+Authors: Floris van Doorn, Jeremy Avigad
+
+Batteries — https://github.com/leanprover-community/batteries
+Revision: 495c008c3e3f4fb4256ff5582ddb3abf3198026f
+Source: Batteries/Data/List/Perm.lean
+Copyright (c) 2015 Microsoft Corporation. All rights reserved.
+Authors: Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 
 Lean 4 — https://github.com/leanprover/lean4
 Revision: 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b

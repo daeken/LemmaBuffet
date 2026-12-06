@@ -1,8 +1,12 @@
 -- Deliberately not a `module`: the tooling metadata in imported .olean.server
 -- files must be visible during ordinary CLI elaboration, not just in the editor.
 import Lean
+import Batteries.Data.List.Perm
 import LemmaBuffet
+import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Filter
+import Mathlib.Data.Finset.Image
+import Mathlib.Data.Nat.Dist
 
 open Lean Elab Command
 
@@ -22,12 +26,13 @@ run_cmd do
       let moduleName := env.allImportedModuleNames[idx.toNat]!
       let signature ← Meta.ppExpr info.type
       let documentation ← findSimpleDocString? env name
-      let range := (← findDeclarationRanges? name).map (·.range)
+      let some ranges ← findDeclarationRanges? name
+        | throwError "Catalog declaration has no source range: {spelling}"
       return Json.mkObj [
         ("name", toJson info.name.toString),
         ("signature", toJson (signature.pretty 100)),
         ("documentation", toJson documentation),
         ("module", toJson moduleName.toString),
-        ("start_line", toJson <| range.map (·.pos.line)),
-        ("end_line", toJson <| range.map (·.endPos.line))]
+        ("start_line", toJson ranges.range.pos.line),
+        ("end_line", toJson ranges.range.endPos.line)]
   IO.println (Json.arr entries).compress

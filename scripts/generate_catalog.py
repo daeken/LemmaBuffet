@@ -11,8 +11,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT = ROOT / "catalog/declarations.json"
-MATHLIB_REPO = "https://github.com/leanprover-community/mathlib4"
 CORE_REPO = "https://github.com/leanprover/lean4"
+LAKE_SOURCES = {
+    "Mathlib": ("mathlib", "https://github.com/leanprover-community/mathlib4"),
+    "Batteries": ("batteries", "https://github.com/leanprover-community/batteries"),
+}
 
 
 def run(*command):
@@ -21,18 +24,35 @@ def run(*command):
 
 
 def pinned_commit(commit):
-    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError(f"Expected an immutable source commit, got {commit!r}")
     return commit
 
 
-def source_url(module, start, end, lean_rev, mathlib_rev):
+def lake_source_revisions(manifest):
+    packages = {pkg["name"]: pkg for pkg in manifest["packages"]}
+    revisions = {}
+    for package_name, repo in LAKE_SOURCES.values():
+        package = packages.get(package_name)
+        if (
+            package is None
+            or package.get("type") != "git"
+            or package.get("url") not in {repo, f"{repo}.git"}
+            or package.get("subDir") is not None
+        ):
+            raise ValueError(f"Expected {package_name} pinned from {repo} in lake-manifest.json")
+        revisions[package_name] = pinned_commit(package.get("rev"))
+    return revisions
+
+
+def source_url(module, start, end, lean_rev, lake_revs):
     module_path = module.replace(".", "/") + ".lean"
     root_module = module.split(".", 1)[0]
     if root_module in {"Init", "Lean", "Std"}:
         base = f"{CORE_REPO}/blob/{lean_rev}/src/{module_path}"
-    elif root_module == "Mathlib":
-        base = f"{MATHLIB_REPO}/blob/{mathlib_rev}/{module_path}"
+    elif root_module in LAKE_SOURCES:
+        package_name, repo = LAKE_SOURCES[root_module]
+        base = f"{repo}/blob/{lake_revs[package_name]}/{module_path}"
     elif root_module == "LemmaBuffet":
         if not (ROOT / module_path).is_file():
             raise ValueError(f"Local declaration source not found: {module_path}")
@@ -40,21 +60,19 @@ def source_url(module, start, end, lean_rev, mathlib_rev):
     else:
         raise ValueError(f"No catalog source mapping for module {module}")
 
-    if start is not None and end is not None:
-        if not 1 <= start <= end:
-            raise ValueError(f"Invalid declaration range for {module}: {start}–{end}")
-        base += f"#L{start}" + (f"-L{end}" if end != start else "")
-    return base
+    if type(start) is not int or type(end) is not int or not 1 <= start <= end:
+        raise ValueError(f"Invalid declaration range for {module}: {start}–{end}")
+    return f"{base}#L{start}" + (f"-L{end}" if end != start else "")
 
 
 def generate():
-    # Ensure the selected imports are built even in a fresh Lake checkout.
-    subprocess.run(["lake", "build", "LemmaBuffet", "+Mathlib.Data.Finset.Filter"],
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
+    lake_revs = lake_source_revisions(manifest)
+    # LemmaBuffet covers the selected mathlib imports as dependencies; the
+    # Batteries module is an extraction-only target from mathlib's manifest.
+    subprocess.run(["lake", "build", "LemmaBuffet", "+Batteries.Data.List.Perm"],
                    cwd=ROOT, check=True)
     lean_rev = pinned_commit(run("lake", "env", "lean", "--githash"))
-    manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
-    mathlib = next(pkg for pkg in manifest["packages"] if pkg["name"] == "mathlib")
-    mathlib_rev = pinned_commit(mathlib["rev"])
     entries = json.loads(run("lake", "env", "lean", "scripts/ExtractDeclarations.lean"))
 
     catalog = []
@@ -69,7 +87,7 @@ def generate():
             "signature": entry["signature"],
             "documentation": entry["documentation"],
             "source_url": source_url(entry["module"], entry["start_line"], entry["end_line"],
-                                     lean_rev, mathlib_rev),
+                                     lean_rev, lake_revs),
         })
     return (json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 

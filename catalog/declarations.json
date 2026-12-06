@@ -1,9 +1,111 @@
 [
   {
+    "name": "Finset.card_erase_of_mem",
+    "signature": "∀ {α : Type u_1} {s : Finset α} {a : α} [inst : DecidableEq α],\n  a ∈ s → (s.erase a).card = s.card - 1",
+    "documentation": "$\\#(s \\setminus \\{a\\}) = \\#s - 1$ if $a \\in s$. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L141-L144"
+  },
+  {
+    "name": "Finset.card_filter_add_card_filter_not",
+    "signature": "∀ {α : Type u_1} {s : Finset α} (p : α → Prop) [inst : DecidablePred p]\n  [inst_1 : (x : α) → Decidable ¬p x], (Finset.filter p s).card + {a ∈ s | ¬p a}.card = s.card",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L630-L634"
+  },
+  {
+    "name": "Finset.card_filter_eq_iff",
+    "signature": "∀ {α : Type u_1} {s : Finset α} {p : α → Prop} [inst : DecidablePred p],\n  (Finset.filter p s).card = s.card ↔ ∀ x ∈ s, p x",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L286-L289"
+  },
+  {
+    "name": "Finset.card_filter_eq_zero_iff",
+    "signature": "∀ {α : Type u_1} {s : Finset α} {p : α → Prop} [inst : DecidablePred p],\n  (Finset.filter p s).card = 0 ↔ ∀ x ∈ s, ¬p x",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L293-L295"
+  },
+  {
+    "name": "Finset.card_filter_le",
+    "signature": "∀ {α : Type u_1} (s : Finset α) (p : α → Prop) [inst : DecidablePred p],\n  (Finset.filter p s).card ≤ s.card",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L261-L263"
+  },
+  {
+    "name": "Finset.card_image_iff",
+    "signature": "∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [inst : DecidableEq β],\n  (Finset.image f s).card = s.card ↔ Set.InjOn f ↑s",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L234-L235"
+  },
+  {
+    "name": "Finset.card_le_card_of_injOn",
+    "signature": "∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β) (hf : Set.MapsTo f ↑s ↑t)\n  (f_inj : Set.InjOn f ↑s), s.card ≤ t.card",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L413-L418"
+  },
+  {
+    "name": "Finset.card_map",
+    "signature": "∀ {α : Type u_1} {β : Type u_2} {s : Finset α} (f : α ↪ β), (Finset.map f s).card = s.card",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L253-L255"
+  },
+  {
+    "name": "Finset.card_nbij",
+    "signature": "∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (i : α → β) (hi : Set.MapsTo i ↑s ↑t)\n  (i_inj : Set.InjOn i ↑s) (i_surj : Set.SurjOn i ↑s ↑t), s.card = t.card",
+    "documentation": "Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`\nare equal.\n\nThe difference with `Finset.card_nbij'` is that the bijection is specified as a surjective\ninjection, rather than by an inverse function.\n\nThe difference with `Finset.card_bij` is that the bijection is a non-dependent function, rather than\nbeing allowed to use membership of the domain. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L371-L381"
+  },
+  {
+    "name": "Finset.card_sdiff_of_subset",
+    "signature": "∀ {α : Type u_1} {s t : Finset α} [inst : DecidableEq α] (h : s ⊆ t), (t \\ s).card = t.card - s.card",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L566-L569"
+  },
+  {
+    "name": "Finset.card_subtype",
+    "signature": "∀ {α : Type u_1} (p : α → Prop) [inst : DecidablePred p] (s : Finset α),\n  (Finset.subtype p s).card = (Finset.filter p s).card",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L257-L259"
+  },
+  {
+    "name": "Finset.card_union_add_card_inter",
+    "signature": "∀ {α : Type u_1} [inst : DecidableEq α] (s t : Finset α),\n  (s ∪ t).card + (s ∩ t).card = s.card + t.card",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L541-L543"
+  },
+  {
+    "name": "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+    "signature": "∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (hc : t.card < s.card) {f : α → β}\n  (hf : Set.MapsTo f ↑s ↑t), ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ f x = f y",
+    "documentation": "If there are more pigeons than pigeonholes, then there are two pigeons in the same pigeonhole.\n\nSee also `Set.exists_ne_map_eq_of_encard_lt_of_maps_to` and\n`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L438-L449"
+  },
+  {
+    "name": "Finset.exists_subset_card_eq",
+    "signature": "∀ {α : Type u_1} {s : Finset α} {n : ℕ} (hns : n ≤ s.card), ∃ t ⊆ s, t.card = n",
+    "documentation": "We can shrink a set to any smaller size. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Card.lean#L649-L651"
+  },
+  {
     "name": "Finset.filter",
     "signature": "{α : Type u_1} → (p : α → Prop) → [DecidablePred p] → (s : Finset α) → Finset α",
     "documentation": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.\n\nFor example, one can use `s.filter (· ∈ t)` to get the intersection of `s` with `t : Set α`\nas a `Finset α` (when a `DecidablePred (· ∈ t)` instance is available). ",
     "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L48-L53"
+  },
+  {
+    "name": "Finset.filter_congr",
+    "signature": "∀ {α : Type u_1} {p q : α → Prop} [inst : DecidablePred p] [inst_1 : DecidablePred q] {s : Finset α}\n  (H : ∀ x ∈ s, p x ↔ q x), Finset.filter p s = Finset.filter q s",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L179-L180"
+  },
+  {
+    "name": "Finset.filter_eq_empty_iff",
+    "signature": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α},\n  Finset.filter p s = ∅ ↔ ∀ ⦃x : α⦄, x ∈ s → ¬p x",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L162-L163"
+  },
+  {
+    "name": "Finset.filter_eq_self",
+    "signature": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α},\n  Finset.filter p s = s ↔ ∀ x ∈ s, p x",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L159-L160"
   },
   {
     "name": "Finset.filter_false_of_mem",
@@ -12,10 +114,52 @@
     "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L172-L173"
   },
   {
+    "name": "Finset.filter_filter",
+    "signature": "∀ {α : Type u_1} (p q : α → Prop) [inst : DecidablePred p] [inst_1 : DecidablePred q]\n  (s : Finset α), Finset.filter q (Finset.filter p s) = {a ∈ s | p a ∧ q a}",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L137-L138"
+  },
+  {
+    "name": "Finset.filter_nonempty_iff",
+    "signature": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α},\n  (Finset.filter p s).Nonempty ↔ ∃ a ∈ s, p a",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L165-L167"
+  },
+  {
+    "name": "Finset.filter_subset",
+    "signature": "∀ {α : Type u_1} (p : α → Prop) [inst : DecidablePred p] (s : Finset α), Finset.filter p s ⊆ s",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L120-L122"
+  },
+  {
     "name": "Finset.filter_true_of_mem",
     "signature": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} (h : ∀ x ∈ s, p x),\n  Finset.filter p s = s",
     "documentation": "If all elements of a `Finset` satisfy the predicate `p`, `s.filter p` is `s`. ",
     "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L169-L170"
+  },
+  {
+    "name": "Finset.mem_filter",
+    "signature": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} {a : α},\n  a ∈ Finset.filter p s ↔ a ∈ s ∧ p a",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L126-L128"
+  },
+  {
+    "name": "Finset.monotone_filter_right",
+    "signature": "∀ {α : Type u_1} (s : Finset α) ⦃p q : α → Prop⦄ [inst : DecidablePred p] [inst_1 : DecidablePred q]\n  (h : ∀ a ∈ s, p a → q a), Finset.filter p s ⊆ Finset.filter q s",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L194-L196"
+  },
+  {
+    "name": "Finset.subtype_map",
+    "signature": "∀ {α : Type u_1} (p : α → Prop) [inst : DecidablePred p] {s : Finset α},\n  Finset.map (Function.Embedding.subtype p) (Finset.subtype p s) = Finset.filter p s",
+    "documentation": "`s.subtype p` converts back to `s.filter p` with\n`Embedding.subtype`. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Image.lean#L572-L578"
+  },
+  {
+    "name": "Finset.subtype_map_of_mem",
+    "signature": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} (h : ∀ x ∈ s, p x),\n  Finset.map (Function.Embedding.subtype p) (Finset.subtype p s) = s",
+    "documentation": "If all elements of a `Finset` satisfy the predicate `p`,\n`s.subtype p` converts back to `s` with `Embedding.subtype`. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Image.lean#L580-L583"
   },
   {
     "name": "LemmaBuffet.Finset.dist_card_filter_eq_dist_card_filter_diff",
@@ -30,9 +174,93 @@
     "source_url": "LemmaBuffet/Finset/Filter.lean#L34-L49"
   },
   {
+    "name": "List.Perm.diff",
+    "signature": "∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {l₁ l₂ t₁ t₂ : List α} (hl : l₁.Perm l₂)\n  (ht : t₁.Perm t₂), (l₁.diff t₁).Perm (l₂.diff t₂)",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/batteries/blob/495c008c3e3f4fb4256ff5582ddb3abf3198026f/Batteries/Data/List/Perm.lean#L202-L204"
+  },
+  {
+    "name": "List.Subperm.cons_left",
+    "signature": "∀ {α : Type u_1} {l₁ l₂ : List α} [inst : BEq α] [LawfulBEq α] (h : l₁.Subperm l₂) (x : α)\n  (hx : List.count x l₁ < List.count x l₂), (x :: l₁).Subperm l₂",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/batteries/blob/495c008c3e3f4fb4256ff5582ddb3abf3198026f/Batteries/Data/List/Perm.lean#L271-L280"
+  },
+  {
+    "name": "List.Subperm.diff_right",
+    "signature": "∀ {α : Type u_1} {l₁ l₂ : List α} [inst : BEq α] [LawfulBEq α] (h : l₁.Subperm l₂) (t : List α),\n  (l₁.diff t).Subperm (l₂.diff t)",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/batteries/blob/495c008c3e3f4fb4256ff5582ddb3abf3198026f/Batteries/Data/List/Perm.lean#L206-L216"
+  },
+  {
+    "name": "List.cons_subperm_of_not_mem_of_mem",
+    "signature": "∀ {α : Type u_1} {a : α} {l₁ l₂ : List α} (h₁ : a ∉ l₁) (h₂ : a ∈ l₂) (s : l₁.Subperm l₂),\n  (a :: l₁).Subperm l₂",
+    "documentation": "Weaker version of `Subperm.cons_left` ",
+    "source_url": "https://github.com/leanprover-community/batteries/blob/495c008c3e3f4fb4256ff5582ddb3abf3198026f/Batteries/Data/List/Perm.lean#L94-L113"
+  },
+  {
     "name": "List.filter",
     "signature": "{α : Type u} → (p : α → Bool) → (l : List α) → List α",
     "documentation": "Returns the list of elements in `l` for which `p` returns `true`.\n\n`O(|l|)`.\n\nExamples:\n* `[1, 2, 5, 2, 7, 7].filter (· > 2) = [5, 7, 7]`\n* `[1, 2, 5, 2, 7, 7].filter (fun _ => false) = []`\n* `[1, 2, 5, 2, 7, 7].filter (fun _ => true) = [1, 2, 5, 2, 7, 7]`\n",
     "source_url": "https://github.com/leanprover/lean4/blob/7e01a1bf5c70fc6167d49c345d3bf80596e9a79b/src/Init/Data/List/Basic.lean#L471-L485"
+  },
+  {
+    "name": "List.isSubperm_iff",
+    "signature": "∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {l₁ l₂ : List α},\n  l₁.isSubperm l₂ = true ↔ l₁.Subperm l₂",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/batteries/blob/495c008c3e3f4fb4256ff5582ddb3abf3198026f/Batteries/Data/List/Perm.lean#L264-L265"
+  },
+  {
+    "name": "List.subperm_append_diff_self_of_count_le",
+    "signature": "∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {l₁ l₂ : List α}\n  (h : ∀ x ∈ l₁, List.count x l₁ ≤ List.count x l₂), (l₁ ++ l₂.diff l₁).Perm l₂",
+    "documentation": "The list version of `add_tsub_cancel_of_le` for multisets. ",
+    "source_url": "https://github.com/leanprover-community/batteries/blob/495c008c3e3f4fb4256ff5582ddb3abf3198026f/Batteries/Data/List/Perm.lean#L238-L254"
+  },
+  {
+    "name": "List.subperm_ext_iff",
+    "signature": "∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {l₁ l₂ : List α},\n  l₁.Subperm l₂ ↔ ∀ x ∈ l₁, List.count x l₁ ≤ List.count x l₂",
+    "documentation": "The list version of `Multiset.le_iff_count`. ",
+    "source_url": "https://github.com/leanprover-community/batteries/blob/495c008c3e3f4fb4256ff5582ddb3abf3198026f/Batteries/Data/List/Perm.lean#L256-L262"
+  },
+  {
+    "name": "Nat.dist",
+    "signature": "(n m : ℕ) → ℕ",
+    "documentation": "Distance (absolute value of difference) between natural numbers. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Nat/Dist.lean#L22-L24"
+  },
+  {
+    "name": "Nat.dist.triangle_inequality",
+    "signature": "∀ (n m k : ℕ), n.dist k ≤ n.dist m + m.dist k",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Nat/Dist.lean#L57-L58"
+  },
+  {
+    "name": "Nat.dist_add_add_right",
+    "signature": "∀ (n k m : ℕ), (n + k).dist (m + k) = n.dist m",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Nat/Dist.lean#L48-L49"
+  },
+  {
+    "name": "Nat.dist_comm",
+    "signature": "∀ (n m : ℕ), n.dist m = m.dist n",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Nat/Dist.lean#L26"
+  },
+  {
+    "name": "Nat.dist_eq_sub_of_le",
+    "signature": "∀ {n m : ℕ} (h : n ≤ m), n.dist m = m - n",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Nat/Dist.lean#L35"
+  },
+  {
+    "name": "Nat.dist_eq_sub_of_le_right",
+    "signature": "∀ {n m : ℕ} (h : m ≤ n), n.dist m = n - m",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Nat/Dist.lean#L37-L38"
+  },
+  {
+    "name": "Nat.dist_self",
+    "signature": "∀ (n : ℕ), n.dist n = 0",
+    "documentation": null,
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Nat/Dist.lean#L28-L29"
   }
 ]
