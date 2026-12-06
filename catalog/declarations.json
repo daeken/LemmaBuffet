@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Finset.filter",
+    "signature": "{α : Type u_1} → (p : α → Prop) → [DecidablePred p] → (s : Finset α) → Finset α",
+    "documentation": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.\n\nFor example, one can use `s.filter (· ∈ t)` to get the intersection of `s` with `t : Set α`\nas a `Finset α` (when a `DecidablePred (· ∈ t)` instance is available). ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L48-L53"
+  },
+  {
+    "name": "Finset.filter_false_of_mem",
+    "signature": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} (h : ∀ x ∈ s, ¬p x),\n  Finset.filter p s = ∅",
+    "documentation": "If all elements of a `Finset` fail to satisfy the predicate `p`, `s.filter p` is `∅`. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L172-L173"
+  },
+  {
+    "name": "Finset.filter_true_of_mem",
+    "signature": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} (h : ∀ x ∈ s, p x),\n  Finset.filter p s = s",
+    "documentation": "If all elements of a `Finset` satisfy the predicate `p`, `s.filter p` is `s`. ",
+    "source_url": "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/Data/Finset/Filter.lean#L169-L170"
+  },
+  {
+    "name": "LemmaBuffet.Finset.dist_card_filter_eq_dist_card_filter_diff",
+    "signature": "∀ {α : Type u_1} (s : Finset α) (p q : α → Prop) [inst : DecidablePred p]\n  [inst_1 : DecidablePred q],\n  (Finset.filter p s).card.dist (Finset.filter q s).card =\n    {x ∈ s | p x ∧ ¬q x}.card.dist {x ∈ s | q x ∧ ¬p x}.card",
+    "documentation": "Elements passing both predicates cancel when comparing counts: only the two directions\nof disagreement contribute to the distance. ",
+    "source_url": "LemmaBuffet/Finset/Filter.lean#L23-L32"
+  },
+  {
+    "name": "LemmaBuffet.Finset.dist_card_filter_le_card_filter_disagree",
+    "signature": "∀ {α : Type u_1} (s : Finset α) (p q : α → Prop) [inst : DecidablePred p]\n  [inst_1 : DecidablePred q],\n  (Finset.filter p s).card.dist (Finset.filter q s).card ≤ {x ∈ s | ¬(p x ↔ q x)}.card",
+    "documentation": "The change in the number of passing elements is bounded by the number of elements\nwhose predicate value changes. This turns a pointwise disagreement budget into a count bound. ",
+    "source_url": "LemmaBuffet/Finset/Filter.lean#L34-L49"
+  },
+  {
+    "name": "List.filter",
+    "signature": "{α : Type u} → (p : α → Bool) → (l : List α) → List α",
+    "documentation": "Returns the list of elements in `l` for which `p` returns `true`.\n\n`O(|l|)`.\n\nExamples:\n* `[1, 2, 5, 2, 7, 7].filter (· > 2) = [5, 7, 7]`\n* `[1, 2, 5, 2, 7, 7].filter (fun _ => false) = []`\n* `[1, 2, 5, 2, 7, 7].filter (fun _ => true) = [1, 2, 5, 2, 7, 7]`\n",
+    "source_url": "https://github.com/leanprover/lean4/blob/7e01a1bf5c70fc6167d49c345d3bf80596e9a79b/src/Init/Data/List/Basic.lean#L471-L485"
+  }
+]
